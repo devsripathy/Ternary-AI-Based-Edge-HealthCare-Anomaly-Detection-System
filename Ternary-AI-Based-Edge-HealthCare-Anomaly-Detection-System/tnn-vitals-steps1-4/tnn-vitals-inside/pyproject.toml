@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tnnvitals"
+version = "0.1.0"
+description = "Ternary neural network multi-vital-sign anomaly detection (simulated data, edge target)"
+requires-python = ">=3.10"
+# Dependencies are listed in requirements.txt
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

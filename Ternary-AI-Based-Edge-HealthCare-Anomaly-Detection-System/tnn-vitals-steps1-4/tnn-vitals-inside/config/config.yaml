@@ -1,0 +1,49 @@
+# Simulation + preprocessing configuration.
+# NOTE: thresholds below are simulation parameters, not clinical criteria.
+seed: 42
+
+windowing:
+  window_sec: 5        # decision window
+  seq_len: 6           # windows per model input (6 x 5 s = 30 s)
+  seq_stride: 1
+
+rates:
+  ecg_hz: 125
+
+scenario:
+  duration_sec: 120
+  n_patients: 500
+  scenarios_per_patient: 4     # 2000 scenarios total
+  event_prob: 0.70             # P(scenario has >= 1 patient abnormality)
+  second_event_prob: 0.20      # P(second, different-group abnormality)
+  fault_prob: 0.40             # P(scenario has a sensor fault)
+  second_fault_prob: 0.10
+  ramp_sec: 10                 # onset/offset ramp; label active once ramp >= 0.5
+  event_sec: [40, 80]
+  fault_sec: [20, 50]
+
+baseline:                      # per-patient resting ranges (uniform)
+  hr: [55, 95]
+  sbp: [100, 135]
+  spo2: [95, 99]
+  rr: [12, 20]
+  temp: [36.2, 37.2]
+
+# Physically plausible ranges (used for the plausibility features)
+plausible:
+  hr: [20, 250]
+  spo2: [50, 100]
+  rr: [3, 60]
+  sbp: [40, 260]
+  dbp: [20, 160]
+  temp: [30, 43]
+
+faults:
+  types: [missing, flatline, noise, disconnect, implausible, stale, intermittent]
+  sensors: [ecg, hr, spo2, rr, bp, temp]
+
+split:
+  train: 0.70
+  val: 0.15
+  test: 0.15
+  min_positives_per_class: 20   # per split, windows

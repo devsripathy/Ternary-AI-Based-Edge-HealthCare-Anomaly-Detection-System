@@ -1,0 +1,38 @@
+{
+  "training_mode": "ternary_qat_from_scratch",
+  "test_metrics": {
+    "Arrhythmia/f1": 0.9243959469992206,
+    "Arrhythmia/pr_auc": 0.9639300764765517,
+    "Arrhythmia/auroc": 0.988803046458492,
+    "Hypoxia/f1": 0.9648058252427184,
+    "Hypoxia/pr_auc": 0.9908511690010764,
+    "Hypoxia/auroc": 0.9976431925460487,
+    "BP_Abnormality/f1": 0.943327239488117,
+    "BP_Abnormality/pr_auc": 0.983099697894804,
+    "BP_Abnormality/auroc": 0.9961104581209183,
+    "Hyperthermia/f1": 0.9423076923076923,
+    "Hyperthermia/pr_auc": 0.9834923463402757,
+    "Hyperthermia/auroc": 0.9969165761219156,
+    "Sensor_Fault/f1": 0.8890392422192152,
+    "Sensor_Fault/pr_auc": 0.9003580390570878,
+    "Sensor_Fault/auroc": 0.9478877353856229,
+    "macro/f1": 0.9327751892513927,
+    "macro/pr_auc": 0.964346265753959,
+    "macro/auroc": 0.9854722017265996,
+    "safety/fault_to_clinical_far": 0.8498402555910544
+  },
+  "tuned_thresholds": [
+    0.4749999940395355,
+    0.824999988079071,
+    0.824999988079071,
+    0.8500000238418579,
+    0.6499999761581421
+  ],
+  "compression": {
+    "ternary_weight_count": 15872.0,
+    "ternary_sparsity_zero_ratio": 0.44978578629032256,
+    "fp32_weight_bytes": 81812.0,
+    "packed_tnn_bytes": 22868.0,
+    "memory_compression_ratio": 3.5775756515655064
+  }
+}

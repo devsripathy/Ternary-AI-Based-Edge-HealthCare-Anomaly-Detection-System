@@ -1,0 +1,27 @@
+# ---- Core numerics and data ----
+numpy>=1.26
+pandas>=2.1
+scipy>=1.11
+pyarrow>=14.0          # Parquet read/write
+pyyaml>=6.0            # config/config.yaml
+scikit-learn>=1.3      # metrics, splits, baselines
+
+# ---- Deep learning ----
+torch>=2.2             # FP32, INT8 (dynamic quantization) and ternary models
+tensorboard>=2.15      # experiment tracking
+
+# ---- ECG / signals ----
+wfdb>=4.1              # MIT-BIH loading (optional until real ECG is used)
+
+# ---- Visualization and dashboard ----
+matplotlib>=3.8
+streamlit>=1.30
+
+# ---- Utilities and testing ----
+tqdm>=4.66
+pytest>=7.4
+
+# ---- Optional (uncomment when needed) ----
+# paho-mqtt>=1.6       # MQTT alert/telemetry transport
+# psutil>=5.9          # RAM/CPU measurement in edge/benchmark.py
+# onnx>=1.15           # model export experiments
